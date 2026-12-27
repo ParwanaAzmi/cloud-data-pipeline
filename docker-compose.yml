@@ -1,0 +1,8 @@
+services:
+  etl:
+    build: .
+    container_name: cloud-data-pipeline-etl
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+      - ./sql:/app/sql

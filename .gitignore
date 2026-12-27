@@ -1,0 +1,20 @@
+# Generated ETL outputs
+data/processed_sales/
+data/quarantined_sales/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Spark / Java
+derby.log
+metastore_db/
+spark-warehouse/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

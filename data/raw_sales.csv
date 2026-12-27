@@ -1,0 +1,51 @@
+order_id,order_date,customer_id,customer_name,product_id,product_name,category,region,quantity,unit_price,discount_pct,status
+ORD-10001,2025-01-05,C001,Aarav Patel,P1001,Wireless Noise-Cancelling Headphones,Electronics,North,2,149.99,10,COMPLETED
+ORD-10002,2025-01-09,C002,Maya Sharma,P1004,Ergonomic Office Chair,Furniture, south ,1,279.00,0,COMPLETED
+ORD-10003,2025-01-14,C003,Liam O'Connor,P1006,Stainless Steel Water Bottle, home & kitchen ,EAST,4,24.99,5,COMPLETED
+ORD-10004,2025-01-21,C004,,P1002,Mechanical Keyboard,Electronics,West,1,89.50,,COMPLETED
+ORD-10005,2025-02-02,C005,Noah Kim,P1003,4K USB-C Monitor,Electronics,NORTH,1,349.00,15,COMPLETED
+ORD-10006,2025-02-08,C006,Priya Nair,P1008,Running Shoes,Apparel,South,2,119.95,0,completed
+ORD-10007,2025-02-15,C007,Ethan Brooks,P1005,Standing Desk Converter,Furniture,East,1,189.99,10,CANCELLED
+ORD-10008,2025-02-20,C008,Zoe Chen,P1010,Backpack 30L,Accessories,west,3,74.50,5,COMPLETED
+ORD-10009,INVALID_DATE,C009,Lucas Silva,P1007,Pour-Over Coffee Maker,Home & Kitchen,North,2,54.00,0,COMPLETED
+ORD-10010,2025-03-03,C010,Hannah Müller,P1009,Insulated Jacket,Apparel,South,1,159.00,20,COMPLETED
+ORD-10011,2025-03-11,C011,Omar Hassan,P1001,Wireless Noise-Cancelling Headphones, electronics , east,0,149.99,0,COMPLETED
+ORD-10012,2025-03-17,C012,Chloe Dubois,P1004,Ergonomic Office Chair,Furniture,West,2,279.00,10,COMPLETED
+ORD-10013,2025-03-25,C013,Rohan Gupta,P1002,Mechanical Keyboard,Electronics,North,3,89.50,5,RETURNED
+ORD-10014,2025-04-04,C014,Emily Davis,P1006,Stainless Steel Water Bottle,Home & Kitchen,South,5,24.99,0,COMPLETED
+ORD-10015,2025-04-12,C015,Mateo Lopez,P1003,4K USB-C Monitor,Electronics,East,2,349.00,10,COMPLETED
+ORD-10016,2025-04-19,C001,Aarav Patel,P1007,Pour-Over Coffee Maker,Home & Kitchen,WEST ,1,-10.00,0,COMPLETED
+ORD-10017,2025-05-01,C002,Maya Sharma,P1009,Insulated Jacket,apparel,North,2,159.00,5,COMPLETED
+ORD-10018,2025-05-08,C003,Liam O'Connor,P1005,Standing Desk Converter,Furniture,South,1,189.99,,COMPLETED
+ORD-10019,2025-05-16,C004,Sofia Rodriguez,P1008,Running Shoes,Apparel,East,3,119.95,15,COMPLETED
+ORD-10020,2025-05-24,C005,Noah Kim,P1010,Backpack 30L,Accessories,West,2,74.50,0,CANCELLED
+ORD-10001,2025-01-05,C001,Aarav Patel,P1001,Wireless Noise-Cancelling Headphones,Electronics,North,2,149.99,10,COMPLETED
+ORD-10021,2025-06-02,C006,Priya Nair,P1003,4K USB-C Monitor,Electronics, NORTH ,1,349.00,5,COMPLETED
+ORD-10022,2025-06-10,C007,Ethan Brooks,P1004,Ergonomic Office Chair,furniture,South,2,279.00,15,COMPLETED
+ORD-10023,2025-06-18,C008,Zoe Chen,P1001,Wireless Noise-Cancelling Headphones,Electronics,East,1,149.99,0,COMPLETED
+ORD-10024,2025-06-27,C009,Lucas Silva,P1006,Stainless Steel Water Bottle,Home & Kitchen,West,4,24.99,10,COMPLETED
+ORD-10025,2025-07-05,C010,Hannah Müller,P1002,Mechanical Keyboard,Electronics,North,2,89.50,0,COMPLETED
+ORD-10026,2025-07-14,C011,,P1005,Standing Desk Converter,Furniture,south ,1,189.99,5,COMPLETED
+ORD-10027,2025-07-22,C012,Chloe Dubois,P1007,Pour-Over Coffee Maker,Home & Kitchen,EAST,2,54.00,0,RETURNED
+ORD-10028,2025-08-03,C013,Rohan Gupta,P1009,Insulated Jacket,Apparel,West,1,159.00,10,COMPLETED
+ORD-10029,2025-08-11,C014,Emily Davis,P1003,4K USB-C Monitor,Electronics,North,2,349.00,20,COMPLETED
+ORD-10030,2025-08-20,C015,Mateo Lopez,P1008,Running Shoes,Apparel,South,1,119.95,0,COMPLETED
+ORD-10031,2025-09-04,C001,Aarav Patel,P1004,Ergonomic Office Chair,Furniture,East,1,279.00,5,COMPLETED
+ORD-10032,2025-09-12,C002,Maya Sharma,P1010,Backpack 30L,accessories,West,2,74.50,0,COMPLETED
+ORD-10033,2025-09-19,C003,Liam O'Connor,P1001,Wireless Noise-Cancelling Headphones,Electronics,North,3,149.99,10,COMPLETED
+ORD-10034,2025-09-28,C004,Sofia Rodriguez,P1002,Mechanical Keyboard,Electronics,South,1,89.50,0,CANCELLED
+ORD-10035,2025-10-06,C005,Noah Kim,P1005,Standing Desk Converter,Furniture,East,2,189.99,10,COMPLETED
+ORD-10036,2025-10-15,C006,Priya Nair,P1006,Stainless Steel Water Bottle,Home & Kitchen,West,3,24.99,5,completed
+ORD-10037,2025-10-23,C007,Ethan Brooks,P1009,Insulated Jacket,Apparel,North,1,159.00,0,COMPLETED
+ORD-10038,2025-11-03,C008,Zoe Chen,P1003,4K USB-C Monitor,Electronics,South,1,349.00,10,COMPLETED
+ORD-10039,2025-11-12,C009,Lucas Silva,P1007,Pour-Over Coffee Maker,Home & Kitchen,East,2,54.00,5,COMPLETED
+ORD-10040,2025-11-21,C010,Hannah Müller,P1008,Running Shoes,Apparel,West,2,119.95,15,COMPLETED
+ORD-10005,2025-02-02,C005,Noah Kim,P1003,4K USB-C Monitor,Electronics,NORTH,1,349.00,15,COMPLETED
+ORD-10041,2025-12-01,C011,Omar Hassan,P1004,Ergonomic Office Chair,Furniture,North,1,279.00,0,COMPLETED
+ORD-10042,2025-12-07,C012,Chloe Dubois,P1001,Wireless Noise-Cancelling Headphones,Electronics,South,2,149.99,20,COMPLETED
+ORD-10043,2025-12-13,C013,Rohan Gupta,P1010,Backpack 30L,Accessories,East,1,74.50,0,COMPLETED
+ORD-10044,2025-12-18,C014,Emily Davis,P1005,Standing Desk Converter,Furniture,West,1,189.99,5,COMPLETED
+ORD-10045,2025-12-22,C015,Mateo Lopez,P1002,Mechanical Keyboard,Electronics,North,2,89.50,10,COMPLETED
+ORD-10046,2025-12-26,C001,Aarav Patel,P1003,4K USB-C Monitor,Electronics,South,1,349.00,5,COMPLETED
+ORD-10047,2025-12-29,C002,Maya Sharma,P1006,Stainless Steel Water Bottle,Home & Kitchen,East,6,24.99,10,COMPLETED
+ORD-10048,2025-12-30,C003,Liam O'Connor,P1009,Insulated Jacket,Apparel,West,1,159.00,0,COMPLETED
