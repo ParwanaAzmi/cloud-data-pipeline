@@ -1,9 +1,9 @@
 """PySpark ETL Job for the Cloud Data Pipeline.
 
 Supports two execution modes:
-  1. AWS Glue mode (default when running in AWS Glue):
-     Reads from s3://<bucket>/raw/sales/ and writes partitioned Parquet to s3://<bucket>/processed/sales/.
-  2. Local mode (for testing without AWS):
+  1. AWS Glue mode:
+     Reads from s3://<bucket>/raw/sales/ and writes Parquet to s3://<bucket>/processed/sales/.
+  2. Local mode (default, for testing without AWS):
      python src/glue_etl_job.py --mode local --input data/raw_sales.csv --output data/processed_sales
 """
 
@@ -13,6 +13,7 @@ import sys
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import DoubleType, IntegerType
+from pyspark.sql.window import Window
 
 
 def parse_args() -> argparse.Namespace:
@@ -32,7 +33,9 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Optional path to write rejected/invalid rows for inspection.",
     )
-    return parser.parse_args()
+    # Ignore the extra arguments AWS Glue passes in (e.g. --JOB_NAME)
+    args, _ = parser.parse_known_args()
+    return args
 
 
 def create_spark_session(mode: str) -> SparkSession:
@@ -47,13 +50,10 @@ def create_spark_session(mode: str) -> SparkSession:
 
 
 def clean_and_transform(raw_df: DataFrame) -> tuple[DataFrame, DataFrame]:
-    """Apply deduplication, type casting, standardization, validation, and feature derivation."""
-    # 1. Deduplicate by order_id
-    dedup_df = raw_df.dropDuplicates(["order_id"])
-
-    # 2. Standardize text fields & safely cast numeric/date columns
+    """Apply type casting, standardization, validation, deduplication, and feature derivation."""
+    # 1. Standardize text fields & safely cast numeric/date columns
     typed_df = (
-        dedup_df.withColumn("order_date_parsed", F.to_date(F.col("order_date"), "yyyy-MM-dd"))
+        raw_df.withColumn("order_date_parsed", F.to_date(F.col("order_date"), "yyyy-MM-dd"))
         .withColumn("customer_name", F.coalesce(F.nullif(F.trim(F.col("customer_name")), F.lit("")), F.lit("Unknown")))
         .withColumn("product_name", F.trim(F.col("product_name")))
         .withColumn("category", F.initcap(F.trim(F.col("category"))))
@@ -64,7 +64,7 @@ def clean_and_transform(raw_df: DataFrame) -> tuple[DataFrame, DataFrame]:
         .withColumn("discount_pct", F.coalesce(F.col("discount_pct").cast(DoubleType()), F.lit(0.0)))
     )
 
-    # 3. Split into valid and quarantined (invalid) records
+    # 2. Split into valid and quarantined (invalid) records
     valid_condition = (
         F.col("order_id").isNotNull()
         & F.col("order_date_parsed").isNotNull()
@@ -73,13 +73,24 @@ def clean_and_transform(raw_df: DataFrame) -> tuple[DataFrame, DataFrame]:
         & (F.col("discount_pct") >= 0)
         & (F.col("discount_pct") <= 100)
     )
-
+    # Treat NULL results as invalid so no row silently disappears
+    valid_condition = F.coalesce(valid_condition, F.lit(False))
     invalid_df = typed_df.filter(~valid_condition)
 
-    # 4. Derive business metrics and partition columns
-    curated_df = (
+    # 3. Deduplicate valid rows, keeping the latest order_date per order_id
+    latest = Window.partitionBy("order_id").orderBy(
+        *[F.col(c).desc() for c in ["order_date_parsed", *raw_df.columns]]
+    )
+    dedup_df = (
         typed_df.filter(valid_condition)
-        .drop("order_date")
+        .withColumn("rn", F.row_number().over(latest))
+        .filter("rn = 1")
+        .drop("rn")
+    )
+
+    # 4. Derive business metrics and date columns
+    curated_df = (
+        dedup_df.drop("order_date")
         .withColumnRenamed("order_date_parsed", "order_date")
         .withColumn("gross_amount", F.round(F.col("quantity") * F.col("unit_price"), 2))
         .withColumn(
