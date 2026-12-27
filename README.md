@@ -131,6 +131,20 @@ The sample dataset (`data/raw_sales.csv`) intentionally includes common real-wor
 
 ---
 
+## Sample Results (local run on sample data)
+
+50 raw rows → 45 valid, 3 quarantined, 2 duplicates removed.
+Revenue figures count completed orders only.
+
+| Region | Completed Orders | Net Revenue | Avg Order Value |
+|--------|------------------|-------------|-----------------|
+| North  | 10 | 2,941.75 | 294.17 |
+| South  | 11 | 2,621.41 | 238.31 |
+| East   | 9  | 2,098.10 | 233.12 |
+| West   | 10 | 1,800.70 | 180.07 |
+
+**Top product:** 4K USB-C Monitor (2,460.45, 26% of net revenue)
+
 ## Quick Start
 
 ### Option 0: Run Locally with Docker (Recommended — Zero Java Setup)
