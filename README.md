@@ -21,7 +21,7 @@ flowchart LR
         C --> D["AWS Glue Data Catalog"]
         B --> E["AWS Glue Job (PySpark)\n• Deduplicate records\n• Handle nulls & bad dates\n• Standardize casing\n• Derive net_revenue, year/month/day"]
         D -.-> E
-        E --> F["Amazon S3 (Curated Zone)\ns3://my-data-lake/processed/sales/\n(Partitioned Parquet)"]
+        E --> F["Amazon S3 (Curated Zone)\ns3://my-data-lake/processed/sales/\n(Parquet)"]
     end
 
     subgraph Warehouse["3. Warehouse (Serving Layer)"]
@@ -118,7 +118,7 @@ The sample dataset (`data/raw_sales.csv`) intentionally includes common real-wor
 
 `src/glue_etl_job.py` performs the following transformations:
 1. **Ingest** raw CSV with explicit schema/type casting.
-2. **Deduplicate** on `order_id` (keeps the latest valid record).
+2. **Deduplicate** valid rows on `order_id` (keeps the latest order date).
 3. **Standardize** text fields (trim whitespace, title-case `region` and `category`, uppercase `status`).
 4. **Filter / Quarantine** invalid rows (e.g., `quantity <= 0` or `unit_price <= 0` or unparseable dates).
 5. **Handle Nulls** (fill missing `discount_pct` with `0.0`, missing `customer_name` with `'Unknown'`).
@@ -126,7 +126,7 @@ The sample dataset (`data/raw_sales.csv`) intentionally includes common real-wor
    - `gross_amount = quantity * unit_price`
    - `discount_amount = gross_amount * (discount_pct / 100)`
    - `net_revenue = gross_amount - discount_amount`
-   - `order_year`, `order_month`, `order_quarter` (for S3 partitioning)
+   - `order_year`, `order_month`, `order_quarter`
 7. **Write** curated output as **Snappy-compressed Parquet** (including `order_year`, `order_month`, and `order_quarter` columns so Redshift `COPY` loads every column directly).
 
 ---
@@ -174,7 +174,7 @@ docker compose run --rm etl python src/run_analytical_queries.py
      --input data/raw_sales.csv \
      --output data/processed_sales
    ```
-   This writes partitioned Parquet files to `data/processed_sales/` and prints a summary of record counts and revenue.
+   This writes Parquet files to `data/processed_sales/` and prints a summary of record counts and revenue.
 
 ### Option B: Deploy & Run on AWS
 
@@ -215,5 +215,5 @@ docker compose run --rm etl python src/run_analytical_queries.py
 2. Which **product categories and top 5 products** drive the most net revenue?
 3. How does revenue and average order value (AOV) break down by **region**?
 4. Who are the **top 10 customers** by lifetime spend, and how are they segmented (`VIP`, `Regular`, `Occasional`)?
-5. What is the **order cancellation/return rate** by category and region?
+5. What is the **order cancellation/return rate** by category?
 6. What is the impact of **discounts** on net revenue vs. gross sales?
